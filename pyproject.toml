@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthetic-pii-vault-tokenizer"
+version = "0.1.0"
+description = "Deterministic format-preserving reversible PII vault replacing emails, phones, SSNs, IBANs, credit cards, and IPv4s with scoped surrogate tokens before LLM egress and restoring on response"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+synthetic-pii-vault-tokenizer = "synthetic_pii_vault_tokenizer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["synthetic_pii_vault_tokenizer*"]
